@@ -1,0 +1,30 @@
+// desktop/build.gradle
+apply plugin: 'java-library'
+apply plugin: 'application'
+
+sourceSets.main.java.srcDirs = ["src/main/java"]
+
+application {
+    mainClass = "com.survival.desktop.DesktopLauncher"
+}
+
+// Keep mainClassName for older Gradle compatibility
+mainClassName = "com.survival.desktop.DesktopLauncher"
+
+dependencies {
+    implementation project(":core")
+    api "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+    api "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+}
+
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+
+jar {
+    archiveFileName = "SurvivalGame.jar"
+    manifest {
+        attributes 'Main-Class': mainClassName
+    }
+    from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
+    exclude 'META-INF/*.RSA', 'META-INF/*.SF', 'META-INF/*.DSA'
+}
